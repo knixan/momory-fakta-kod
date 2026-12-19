@@ -81,8 +81,7 @@ let move: Direction = Direction.Up;`,
 export default function MemoryGameSyntax() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Grundläggande syntax"
+      path="/ts/syntax-grund"
       subtitle="Matcha TypeScript-koncept med deras kodexempel."
     >
       <MemoryGame
@@ -220,7 +219,7 @@ export default function MemoryGameSyntax() {
 
           <Topic title="Komma igång med TypeScript">
             <p>För att börja använda TypeScript i ditt projekt:</p>
-            <ol className="list-decimal space-y-1.5 pl-5 marker:text-fg-muted/60">
+            <ol className="list-decimal space-y-1.5 pl-5 marker:text-line-strong">
               <li>
                 Installera TypeScript:{" "}
                 <InlineCode>npm install typescript</InlineCode>

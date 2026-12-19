@@ -32,8 +32,7 @@ const pairs: MemoryPair[] = [
 export default function TsGenericsGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Generics"
+      path="/ts/generics"
       subtitle="Matcha generisk syntax med rätt beskrivning."
     >
       <MemoryGame

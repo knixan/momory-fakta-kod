@@ -30,8 +30,7 @@ const pairs: MemoryPair[] = [
 export default function TsUtilityTypesGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Utility Types"
+      path="/ts/utility-types"
       subtitle="Matcha inbyggda utility types med vad de gör."
     >
       <MemoryGame

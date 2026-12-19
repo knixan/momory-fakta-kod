@@ -38,8 +38,7 @@ const pairs: MemoryPair[] = [
 export default function SymbolsGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Tecken och symboler"
+      path="/ts/tecken"
       subtitle="Matcha TypeScript-symboler med deras betydelser."
     >
       <MemoryGame

@@ -2,7 +2,7 @@
 
 En samling interaktiva minnesspel som hjälper dig lära dig programmeringskoncept genom klassisk memory-kortmatchning. Varje spel kombinerar pedagogiskt innehåll (faktarutor och fördjupade kodexempel) med spelmekanik för repetition inför prov eller läxförhör.
 
-Projektet täcker just nu **12 teknikkategorier** och **48 spel**.
+Projektet täcker just nu **14 ämnen** och **55 spel**. Startsidan visar bara ämnena; varje ämne har en egen sida med sina inriktningar i inlärningsordning.
 
 ---
 
@@ -16,7 +16,7 @@ Projektet täcker just nu **12 teknikkategorier** och **48 spel**.
 | 🗄️ **Prisma 7** | 3 | `/Prisma/*` | Schema, relationer, queries |
 | ⚛️ **Next.js** | 3 | `/nextjs/*` | Routing, data fetching, lifecycle |
 | ⚛️ **React** | 4 | `/react/*` | Hooks, components, JSX, state management |
-| # **C#** | 7 | `/csharp/*` | Datatyper, OOP, grundsyntax, LINQ, felhantering, async/await, collections |
+| # **C# / .NET** | 7 | `/csharp/*` | Datatyper, OOP, grundsyntax, LINQ, felhantering, async/await, collections |
 | 🔐 **Better Auth** | 4 | `/better-auth/*` | Grundkoncept, autentisering, sessions, plugins |
 | 🔥 **Firebase** | 3 | `/firebase/*` | Authentication, Firestore, Storage & Hosting |
 | 🟢 **Drizzle** | 3 | `/drizzle/*` | Schema, queries, migrations |
@@ -24,6 +24,8 @@ Projektet täcker just nu **12 teknikkategorier** och **48 spel**.
 | 📱 **React Native** | 3 | `/react-native/*` | Komponenter, navigation, styling |
 | 🟩 **Node.js** | 3 | `/node/*` | Moduler (CJS/ESM), event loop & async, fs/http |
 | 🔷 **Zod** | 3 | `/zod/*` | Schema basics, validation, types & transform |
+| 🐘 **PostgreSQL** | 3 | `/postgresql/*` | Tabeller & constraints, queries, JOINs |
+| 🦋 **Flutter** | 4 | `/flutter/*` | Dart-grunder, widgets, layout, state & navigation |
 
 ### Spelupplägg
 
@@ -44,8 +46,8 @@ Projektet täcker just nu **12 teknikkategorier** och **48 spel**.
 | **Ramverk** | **Next.js 16** | App Router, Turbopack, hög prestanda och skalbarhet. |
 | **Bibliotek** | **React 19** | UI-komponenter och klient-state (`useState`/`useEffect`). |
 | **Språk** | **TypeScript** | Hela applikationen är skriven i TypeScript. |
-| **Styling** | **Tailwind CSS v4** | Utility-first CSS för snabb och responsiv design. |
-| **Ikoner** | **React Icons** | Riktiga varumärkes-/UI-ikoner (Simple Icons, Font Awesome) för rubriker och navigering. |
+| **Styling** | **Tailwind CSS v4** | Designtokens i `globals.css` (`@theme`) + återanvändbara React-komponenter i `src/components/memory` och `src/components/site`. |
+| **Typsnitt** | **Plus Jakarta Sans + JetBrains Mono** | Rubriker och text i Jakarta, all kod i JetBrains Mono utan ligaturer. |
 | **Build Tool** | **Turbopack** | Snabb utvecklingsserver och produktionsbuilds. |
 
 > Spelen är fristående och pedagogiska - de kräver inte att motsvarande bibliotek (Prisma, Firebase, Drizzle m.fl.) faktiskt är installerade i projektet.

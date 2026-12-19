@@ -28,8 +28,7 @@ const pairs: MemoryPair[] = [
 export default function TsInbyggdaObjektGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Inbyggda objekt"
+      path="/ts/inbyggda-objekt"
       subtitle="Matcha JavaScripts inbyggda objekt med vad de används till."
     >
       <MemoryGame
@@ -254,16 +253,16 @@ const [a, b] = await Promise.all([getUser("1"), getUser("2")])`}</Code>
 
           <Topic title="Map vs Object, Set vs Array">
             <p>
-              <strong className="font-semibold text-fg">Map</strong> passar när
+              <strong className="font-semibold text-ink">Map</strong> passar när
               nycklar läggs till och tas bort ofta, eller inte är strängar.{" "}
-              <strong className="font-semibold text-fg">Object</strong> passar
+              <strong className="font-semibold text-ink">Object</strong> passar
               för data med fasta fält, som en User.
             </p>
             <p>
-              <strong className="font-semibold text-fg">Set</strong> passar när
+              <strong className="font-semibold text-ink">Set</strong> passar när
               varje värde bara ska finnas en gång och du ofta kollar{" "}
               <InlineCode>has()</InlineCode>.{" "}
-              <strong className="font-semibold text-fg">Array</strong> passar när
+              <strong className="font-semibold text-ink">Array</strong> passar när
               ordning, index och dubletter spelar roll.
             </p>
           </Topic>

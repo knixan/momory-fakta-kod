@@ -1,55 +1,99 @@
 @import "tailwindcss";
 
 /*
-  Appen är designad som ett mörkt tema rakt igenom (alla spel förutsätter
-  mörk bakgrund + ljus text). Vi låser därför temat istället för att följa
-  systemets ljus/mörk-inställning - annars får sidan en vit "kant" runt de
-  mörka spelkorten när OS:et står i ljust läge.
+  Designsystem för Memory för kod.
+
+  Paletten bygger på fem färger:
+    #7234fa  violett   – accent: valt kort, länkar, fokus
+    #ddd8ce  sand      – linjer och ljusa ytor
+    #222222  bläck     – text, primärknappar och kodblock
+    #334464  skiffer   – sekundär accent (etiketter)
+    #312f36  plommon   – mörka ytor (hero, avslutsdialog)
+
+  Sidorna är ljusa och lugna så att det enda som sticker ut är koden:
+  kodblock och kodkort är mörka, som i en editor. Alla komponenter
+  använder tokens nedan via Tailwind (bg-canvas, text-ink, border-line ...)
+  i stället för egna färger, så ändras paletten på ett ställe.
 */
-:root {
-  --background: #0b0d12;
-  --foreground: #f2f3f5;
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --color-canvas: #f3f1ec;
+  --color-surface: #fbfaf8;
+  --color-sunken: #ebe8e1;
+  --color-line: #ddd8ce;
+  --color-line-strong: #c9c3b6;
+
+  --color-ink: #222222;
+  --color-ink-soft: #312f36;
+  --color-muted: #625e68;
+
+  --color-accent: #7234fa;
+  --color-accent-soft: #ece4ff;
+  --color-slate: #334464;
+  --color-danger: #b23a3a;
+  --color-danger-soft: #f6e4e1;
+  --color-success: #2f6b4f;
+
+  /* Kodytor – mörka, som en editor. */
+  --color-code: #222222;
+  --color-code-fg: #ece9e2;
+  --color-code-muted: #9a96a1;
+
+  --radius-card: 1.25rem;
+  --radius-panel: 1.75rem;
+
+  --shadow-card: 0 1px 2px rgb(34 34 34 / 0.04),
+    0 8px 24px -12px rgb(34 34 34 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(34 34 34 / 0.05),
+    0 18px 40px -16px rgb(34 34 34 / 0.22);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
-/*
-  Mjukare svart/vitt för ögonen.
+/* Kod ska aldrig få ligaturer: man ska se exakt vilka tecken som skrivs. */
+code,
+pre,
+kbd,
+.font-mono {
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0;
+}
 
-  Alla spel bygger sina paneler och kort på ren "black"/"white" (t.ex.
-  bg-black/40, text-white). Rent svart (#000) mot rent vitt (#fff) ger
-  extremt hög kontrast som känns hård och tröttar ögonen i mörkt läge.
-  Genom att skriva om Tailwinds färgvariabler för black/white får HELA
-  appen ett mjukare, mer enhetligt utseende utan att röra varje spelfil -
-  varje bg-black/*, text-white, border-white/* etc. ärver automatiskt de
-  nya, mjukare tonerna.
-*/
-@theme {
-  --color-black: #0d0f14;
-  --color-white: #f2f3f5;
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
 
-  /*
-    Lugn palett för spelsidorna (används av komponenterna i
-    src/components/memory). Neutrala ytor och en enda dämpad accentfärg
-    istället för en ny färg per rubrik/kort.
-  */
-  --color-surface: #13161c;
-  --color-surface-raised: #191d25;
-  --color-code: #0e1015;
-  --color-line: #262b34;
-  --color-fg: #e3e5e9;
-  --color-fg-muted: #959ca7;
-  --color-accent: #8fb0e3;
-  --color-danger: #d99a9a;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
 }

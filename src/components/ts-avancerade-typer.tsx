@@ -30,8 +30,7 @@ const pairs: MemoryPair[] = [
 export default function TsAvanceradeTyperGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Avancerade typer"
+      path="/ts/avancerade-typer"
       subtitle="Matcha avancerad typsyntax med rätt beskrivning."
     >
       <MemoryGame

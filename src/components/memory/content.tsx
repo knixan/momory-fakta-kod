@@ -1,45 +1,132 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FaArrowLeft } from "react-icons/fa6";
+import { findGame, trackHref } from "@/lib/catalog";
+import {
+  Arrow,
+  Breadcrumbs,
+  Container,
+  Eyebrow,
+  SiteFooter,
+  SiteHeader,
+} from "../site/shell";
 
 /*
   Gemensamma byggstenar för spelsidorna: sidlayout, sektioner, faktarutor,
-  tips och kodblock. Allt bygger på de neutrala färgtokens i globals.css
-  (surface, line, fg, fg-muted, accent) så att sidorna blir lugna och
-  enhetliga.
+  tips och kodblock. Allt bygger på färgtokens i globals.css, så alla 48
+  spel ser likadana ut och bara innehållet skiljer dem åt.
+
+  Principer:
+  - En sektion = en fråga ("Snabbfakta", "I djupet"). Kort rubrik, luft runt.
+  - Kod visas alltid mörk och monospace, text alltid ljus och proportionell,
+    så ögat direkt ser skillnad på syntax och förklaring.
+  - Inga emojis eller ikoner i innehållet.
 */
 
+export function gameMetadata(path: string): Metadata {
+  const { game, track } = findGame(path);
+  return {
+    title: `${game.title} – ${track.name}`,
+    description: game.description,
+  };
+}
+
 export function GamePage({
-  category,
-  title,
+  path,
   subtitle,
   children,
 }: {
-  category: string;
-  title: string;
+  /** Spelets route, t.ex. "/ts/generics". Titel och språk hämtas ur katalogen. */
+  path: string;
   subtitle?: string;
   children: ReactNode;
 }) {
+  const { track, game, index, prev, next } = findGame(path);
+
   return (
-    <div className="min-h-screen bg-background font-sans text-fg">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
-        >
-          <FaArrowLeft aria-hidden className="h-3 w-3" />
-          Alla spel
-        </Link>
-        <header className="mb-8 mt-6">
-          <p className="text-sm font-medium text-accent">{category}</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
-            {title}
-          </h1>
-          {subtitle && <p className="mt-2 text-fg-muted">{subtitle}</p>}
-        </header>
-        <div className="space-y-8">{children}</div>
-      </div>
-    </div>
+    <>
+      <SiteHeader />
+      <main>
+        <Container>
+          <Breadcrumbs
+            items={[
+              { label: "Alla ämnen", href: "/" },
+              { label: track.name, href: trackHref(track) },
+              { label: game.title },
+            ]}
+          />
+          <header className="mb-10 mt-10 grid gap-6 md:grid-cols-[1fr_minmax(0,20rem)] md:items-end">
+            <div>
+              <Eyebrow>
+                {track.name} · {index + 1} av {track.games.length}
+              </Eyebrow>
+              <h1 className="mt-5 text-4xl font-medium tracking-tight sm:text-5xl">
+                {game.title}
+              </h1>
+            </div>
+            <p className="text-sm leading-relaxed text-muted">
+              {subtitle ?? game.description}
+            </p>
+          </header>
+
+          <div className="space-y-8">{children}</div>
+
+          <nav
+            aria-label="Fler spel i samma ämne"
+            className="mt-16 grid gap-4 sm:grid-cols-2"
+          >
+            {prev ? (
+              <PagerLink href={prev.href} label="Föregående" title={prev.title} />
+            ) : (
+              <PagerLink
+                href={trackHref(track)}
+                label="Tillbaka"
+                title={`Alla inriktningar i ${track.name}`}
+              />
+            )}
+            {next ? (
+              <PagerLink href={next.href} label="Nästa" title={next.title} next />
+            ) : (
+              <PagerLink href="/" label="Klart" title="Välj ett nytt ämne" next />
+            )}
+          </nav>
+        </Container>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
+function PagerLink({
+  href,
+  label,
+  title,
+  next = false,
+}: {
+  href: string;
+  label: string;
+  title: string;
+  next?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={`group flex items-center gap-4 rounded-card border border-line bg-surface p-5 shadow-card transition-all duration-200 hover:border-line-strong hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+        next ? "flex-row-reverse text-right sm:col-start-2" : ""
+      }`}
+    >
+      <Arrow
+        className={`shrink-0 text-muted transition-all duration-200 group-hover:text-accent ${
+          next ? "group-hover:translate-x-1" : "rotate-180 group-hover:-translate-x-1"
+        }`}
+      />
+      <span className="flex-1">
+        <span className="block text-xs font-medium uppercase tracking-[0.12em] text-muted">
+          {label}
+        </span>
+        <span className="mt-1 block font-semibold text-ink">{title}</span>
+      </span>
+    </Link>
   );
 }
 
@@ -51,16 +138,18 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
-      <h2 className="mb-5 text-xl font-semibold text-fg">{title}</h2>
-      <div className="space-y-6">{children}</div>
+    <section className="rounded-panel border border-line bg-surface p-6 shadow-card sm:p-10">
+      <h2 className="mb-8 text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+        {title}
+      </h2>
+      <div className="space-y-8">{children}</div>
     </section>
   );
 }
 
 export function SubHeading({ children }: { children: ReactNode }) {
   return (
-    <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-fg-muted">
+    <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate">
       {children}
     </h3>
   );
@@ -92,15 +181,17 @@ export function Fact({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-lg bg-surface-raised p-4">
+    <div className="rounded-2xl border border-line bg-canvas p-5">
       <p
-        className={`font-semibold text-fg ${code ? "font-mono text-sm" : "text-sm"}`}
+        className={
+          code
+            ? "inline-block rounded-md bg-code px-2 py-0.5 font-mono text-[13px] text-code-fg"
+            : "font-semibold text-ink"
+        }
       >
         {title}
       </p>
-      <div className="mt-1 text-sm leading-relaxed text-fg-muted">
-        {children}
-      </div>
+      <div className="mt-2 text-sm leading-relaxed text-muted">{children}</div>
     </div>
   );
 }
@@ -113,9 +204,11 @@ export function Note({
   children: ReactNode;
 }) {
   return (
-    <div className="border-l-2 border-accent/60 pl-4">
-      <p className="text-sm font-semibold text-fg">{label}</p>
-      <div className="mt-1 text-sm leading-relaxed text-fg-muted">
+    <div className="rounded-2xl bg-accent-soft/60 p-5">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+        {label}
+      </p>
+      <div className="mt-2 text-sm leading-relaxed text-ink-soft">
         {children}
       </div>
     </div>
@@ -123,7 +216,7 @@ export function Note({
 }
 
 export function TopicGrid({ children }: { children: ReactNode }) {
-  return <div className="grid gap-x-8 gap-y-8 lg:grid-cols-2">{children}</div>;
+  return <div className="grid gap-x-10 gap-y-10 lg:grid-cols-2">{children}</div>;
 }
 
 export function Topic({
@@ -134,9 +227,11 @@ export function Topic({
   children: ReactNode;
 }) {
   return (
-    <article>
-      <h3 className="mb-2 text-base font-semibold text-fg">{title}</h3>
-      <div className="space-y-3 text-sm leading-relaxed text-fg-muted">
+    <article className="min-w-0">
+      <h3 className="mb-3 text-lg font-semibold tracking-tight text-ink">
+        {title}
+      </h3>
+      <div className="space-y-3 text-sm leading-relaxed text-muted">
         {children}
       </div>
     </article>
@@ -145,7 +240,7 @@ export function Topic({
 
 export function List({ children }: { children: ReactNode }) {
   return (
-    <ul className="list-disc space-y-1.5 pl-5 marker:text-fg-muted/60">
+    <ul className="list-disc space-y-1.5 pl-5 marker:text-line-strong">
       {children}
     </ul>
   );
@@ -153,20 +248,34 @@ export function List({ children }: { children: ReactNode }) {
 
 /** Framhävd term i löptext. */
 export function Term({ children }: { children: ReactNode }) {
-  return <strong className="font-semibold text-fg">{children}</strong>;
+  return <strong className="font-semibold text-ink">{children}</strong>;
 }
 
-export function Code({ children }: { children: string }) {
+export function Code({
+  children,
+  label,
+}: {
+  children: string;
+  /** Valfritt filnamn eller språk som visas ovanför koden. */
+  label?: string;
+}) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-line bg-code p-3 font-mono text-xs leading-relaxed text-fg">
-      <code>{children}</code>
-    </pre>
+    <figure className="overflow-hidden rounded-2xl bg-code">
+      {label && (
+        <figcaption className="border-b border-white/10 px-4 py-2 font-mono text-[11px] text-code-muted">
+          {label}
+        </figcaption>
+      )}
+      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-code-fg">
+        <code>{children}</code>
+      </pre>
+    </figure>
   );
 }
 
 export function InlineCode({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded bg-code px-1.5 py-0.5 font-mono text-[0.85em] text-fg">
+    <code className="rounded-md border border-line bg-sunken px-1.5 py-0.5 font-mono text-[0.85em] text-ink">
       {children}
     </code>
   );

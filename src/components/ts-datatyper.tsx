@@ -35,8 +35,7 @@ const pairs: MemoryPair[] = [
 export default function DataTypesGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Datatyper"
+      path="/ts/datatyper"
       subtitle="Matcha TypeScript-datatyper med deras förklaringar."
     >
       <MemoryGame

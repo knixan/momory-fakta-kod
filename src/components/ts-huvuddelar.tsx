@@ -38,8 +38,7 @@ function Purpose({ children }: { children: ReactNode }) {
 export default function HuvuddelarGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Huvuddelar"
+      path="/ts/huvuddelar"
       subtitle="Matcha TypeScripts huvuddelar med beskrivningar och exempel."
     >
       <MemoryGame

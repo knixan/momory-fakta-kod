@@ -1,474 +1,164 @@
 import Link from "next/link";
-import type { IconType } from "react-icons";
 import {
-  SiTypescript,
-  SiPrisma,
-  SiNextdotjs,
-  SiReact,
-  SiFirebase,
-  SiDrizzle,
-  SiVite,
-  SiNodedotjs,
-  SiZod,
-} from "react-icons/si";
-import {
-  FaArrowRight,
-  FaHashtag,
-  FaLock,
-  FaMobileScreen,
-} from "react-icons/fa6";
+  Arrow,
+  Container,
+  Eyebrow,
+  HeroPanel,
+  SiteFooter,
+  SiteHeader,
+  Stat,
+} from "@/components/site/shell";
+import { groups, totalGames, trackHref, tracks } from "@/lib/catalog";
 
-interface Game {
-  href: string;
-  title: string;
-  description: string;
-}
-
-interface Category {
-  id: string;
-  name: string;
-  icon: IconType;
-  games: Game[];
-}
-
-const categories: Category[] = [
+const steps = [
   {
-    id: "typescript",
-    name: "TypeScript",
-    icon: SiTypescript,
-    games: [
-      {
-        href: "/ts/syntax-grund",
-        title: "Grundläggande syntax",
-        description: "Matcha rätt syntax.",
-      },
-      {
-        href: "/ts/datatyper",
-        title: "Datatyper",
-        description: "Träna på de olika datatyperna i TypeScript.",
-      },
-      {
-        href: "/ts/tecken",
-        title: "Tecken",
-        description: "Öva vad de olika tecknen betyder i TypeScript.",
-      },
-      {
-        href: "/ts/huvuddelar",
-        title: "Huvuddelar",
-        description: "Utforska de viktigaste delarna av TypeScript.",
-      },
-      {
-        href: "/ts/inbyggda-objekt",
-        title: "Inbyggda objekt",
-        description: "Math, String, Array, Date, Set, Map, JSON och fler.",
-      },
-      {
-        href: "/ts/generics",
-        title: "Generics",
-        description: "Generiska funktioner, klasser och constraints.",
-      },
-      {
-        href: "/ts/utility-types",
-        title: "Utility Types",
-        description: "Partial, Pick, Omit, Record och fler.",
-      },
-      {
-        href: "/ts/type-narrowing",
-        title: "Type Narrowing",
-        description: "typeof, instanceof, in och egna type guards.",
-      },
-      {
-        href: "/ts/avancerade-typer",
-        title: "Avancerade typer",
-        description: "keyof, conditional types, mapped types och satisfies.",
-      },
-    ],
+    title: "Välj ett ämne",
+    text: "Varje språk är uppdelat i inriktningar, ordnade från grund till fördjupning.",
   },
   {
-    id: "prisma",
-    name: "Prisma 7",
-    icon: SiPrisma,
-    games: [
-      {
-        href: "/Prisma/schema",
-        title: "Schema",
-        description:
-          "Ny generator, driver adapters och prisma.config.ts.",
-      },
-      {
-        href: "/Prisma/relationer",
-        title: "Relationer",
-        description: "Förstå olika typer av relationer i Prisma 7.",
-      },
-      {
-        href: "/Prisma/queries",
-        title: "Queries",
-        description: "Öva på CRUD-operationer med Prisma 7 Client.",
-      },
-    ],
+    title: "Matcha par",
+    text: "Vänd två kort i taget och para ihop begrepp med kod eller förklaring.",
   },
   {
-    id: "nextjs",
-    name: "Next.js",
-    icon: SiNextdotjs,
-    games: [
-      {
-        href: "/nextjs/routing",
-        title: "Routing",
-        description: "Filsystem, layouts och dynamiska segment.",
-      },
-      {
-        href: "/nextjs/datafetch",
-        title: "Data Fetching",
-        description: "Hämta data med rätt strategi (SSR/SSG/Client).",
-      },
-      {
-        href: "/nextjs/lifecycle",
-        title: "Lifecycle",
-        description: "Server vs Client components och hooks.",
-      },
-    ],
-  },
-  {
-    id: "react",
-    name: "React",
-    icon: SiReact,
-    games: [
-      {
-        href: "/react/hooks",
-        title: "Hooks",
-        description: "useState, useEffect, useContext och mer.",
-      },
-      {
-        href: "/react/components",
-        title: "Components",
-        description: "Komponenter, Props och Children.",
-      },
-      {
-        href: "/react/jsx",
-        title: "JSX",
-        description: "JSX syntax och specialtecken.",
-      },
-      {
-        href: "/react/state",
-        title: "State Management",
-        description: "Lokal, lyftad och global state.",
-      },
-    ],
-  },
-  {
-    id: "csharp",
-    name: "C#",
-    icon: FaHashtag,
-    games: [
-      {
-        href: "/csharp/datatyper",
-        title: "Datatyper",
-        description: "Träna på int, string, bool, double och fler C#-typer.",
-      },
-      {
-        href: "/csharp/oop",
-        title: "OOP",
-        description: "class, interface, abstract, override och mer.",
-      },
-      {
-        href: "/csharp/syntax-grund",
-        title: "Grundsyntax",
-        description: "Matcha syntaxkoncept med kodexempel i C#.",
-      },
-      {
-        href: "/csharp/linq",
-        title: "LINQ",
-        description: "Where, Select, GroupBy och fler LINQ-metoder.",
-      },
-      {
-        href: "/csharp/felhantering",
-        title: "Felhantering",
-        description: "try, catch, finally, throw och vanliga undantag.",
-      },
-      {
-        href: "/csharp/async",
-        title: "Async/Await",
-        description: "async, await, Task, CancellationToken och mer.",
-      },
-      {
-        href: "/csharp/collections",
-        title: "Collections",
-        description: "List, Dictionary, HashSet, Queue, Stack och mer.",
-      },
-    ],
-  },
-  {
-    id: "better-auth",
-    name: "Better Auth",
-    icon: FaLock,
-    games: [
-      {
-        href: "/better-auth/grundkoncept",
-        title: "Grundkoncept",
-        description: "Lär dig grundläggande koncept i Better Auth.",
-      },
-      {
-        href: "/better-auth/autentisering",
-        title: "Autentisering",
-        description: "Olika autentiseringsmetoder och funktioner.",
-      },
-      {
-        href: "/better-auth/sessions",
-        title: "Sessions",
-        description: "Sessionshantering och säkerhetsfunktioner.",
-      },
-      {
-        href: "/better-auth/plugins",
-        title: "Plugins",
-        description: "Utöka med plugins: 2FA, passkey, magic link m.m.",
-      },
-    ],
-  },
-  {
-    id: "firebase",
-    name: "Firebase",
-    icon: SiFirebase,
-    games: [
-      {
-        href: "/firebase/auth",
-        title: "Authentication",
-        description: "Logga in, lyssna på auth-status och logga ut.",
-      },
-      {
-        href: "/firebase/firestore",
-        title: "Firestore",
-        description: "Collections, queries och realtidslyssnare.",
-      },
-      {
-        href: "/firebase/hosting-storage",
-        title: "Storage & Hosting",
-        description: "Ladda upp filer och publicera din app.",
-      },
-    ],
-  },
-  {
-    id: "drizzle",
-    name: "Drizzle",
-    icon: SiDrizzle,
-    games: [
-      {
-        href: "/drizzle/schema",
-        title: "Schema",
-        description: "pgTable, kolumner, foreign keys och relations.",
-      },
-      {
-        href: "/drizzle/queries",
-        title: "Queries",
-        description: "Select, insert, update, delete och relational API.",
-      },
-      {
-        href: "/drizzle/migrations",
-        title: "Migrations",
-        description: "generate, migrate, push och Drizzle Studio.",
-      },
-    ],
-  },
-  {
-    id: "react-vite",
-    name: "React + Vite",
-    icon: SiVite,
-    games: [
-      {
-        href: "/react-vite/setup",
-        title: "Setup",
-        description: "Dev-server, HMR och vite.config.ts.",
-      },
-      {
-        href: "/react-vite/routing",
-        title: "React Router",
-        description: "Klientroutning med react-router-dom.",
-      },
-      {
-        href: "/react-vite/build",
-        title: "Build & Env",
-        description: "Produktionsbygge, code splitting och env-variabler.",
-      },
-    ],
-  },
-  {
-    id: "react-native",
-    name: "React Native",
-    icon: FaMobileScreen,
-    games: [
-      {
-        href: "/react-native/components",
-        title: "Komponenter",
-        description: "View, Text, FlatList och Pressable.",
-      },
-      {
-        href: "/react-native/navigation",
-        title: "Navigation",
-        description: "Stack, tabs och navigation mellan skärmar.",
-      },
-      {
-        href: "/react-native/styling",
-        title: "Styling",
-        description: "StyleSheet, Flexbox och Platform-API:er.",
-      },
-    ],
-  },
-  {
-    id: "node",
-    name: "Node.js",
-    icon: SiNodedotjs,
-    games: [
-      {
-        href: "/node/modules",
-        title: "Moduler",
-        description: "CommonJS vs ES Modules, require och import.",
-      },
-      {
-        href: "/node/async",
-        title: "Event Loop & Async",
-        description: "Event loop, promises och async/await.",
-      },
-      {
-        href: "/node/fs-http",
-        title: "fs & http",
-        description: "Läsa/skriva filer och bygga en enkel server.",
-      },
-    ],
-  },
-  {
-    id: "zod",
-    name: "Zod",
-    icon: SiZod,
-    games: [
-      {
-        href: "/zod/basics",
-        title: "Schema Basics",
-        description: "Primitiver, objekt, arrayer och enum.",
-      },
-      {
-        href: "/zod/validation",
-        title: "Validation",
-        description: "parse, safeParse, refine och egna felmeddelanden.",
-      },
-      {
-        href: "/zod/types",
-        title: "Types & Transform",
-        description: "z.infer, optional, transform och union.",
-      },
-    ],
+    title: "Läs och repetera",
+    text: "Under varje spel finns faktarutor och kodexempel att gå tillbaka till.",
   },
 ];
 
-const totalGames = categories.reduce((sum, c) => sum + c.games.length, 0);
-
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background font-sans text-fg">
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
-        <header className="max-w-2xl">
-          <h1 className="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
-            Memory för kod
-          </h1>
-          <p className="mt-3 text-lg text-fg-muted">
-            Memoryspel med faktarutor och kodexempel för att repetera
-            programmering inför prov eller läxförhör.{" "}
-            {categories.length} ämnen, {totalGames} spel.
-          </p>
-        </header>
-
-        <nav aria-label="Ämnen" className="mt-8">
-          <ul className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <li key={category.id}>
+    <>
+      <SiteHeader />
+      <main>
+        <Container>
+          <HeroPanel>
+            <div className="max-w-xl">
+              <Eyebrow tone="dark">Repetera inför prov och läxförhör</Eyebrow>
+              <h1 className="mt-6 text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
+                Lär dig koden.
+                <br />
+                Ett par i taget.
+              </h1>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-[#cfcac1] sm:text-lg">
+                Memoryspel som parar ihop syntax med betydelse, med faktarutor
+                och kodexempel till varje spel.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
-                  href={`#${category.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm text-fg-muted transition-colors hover:border-fg-muted/50 hover:text-fg"
+                  href="#amnen"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#ddd8ce] px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink-soft"
                 >
-                  <category.icon aria-hidden className="h-3.5 w-3.5" />
-                  {category.name}
+                  Välj ämne
+                  <Arrow />
                 </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="mt-12 space-y-12">
-          {categories.map((category) => (
-            <section
-              key={category.id}
-              id={category.id}
-              aria-labelledby={`${category.id}-heading`}
-              className="scroll-mt-6"
-            >
-              <div className="mb-4 flex items-baseline justify-between gap-4 border-b border-line pb-3">
-                <h2
-                  id={`${category.id}-heading`}
-                  className="flex items-center gap-2.5 text-xl font-semibold text-fg"
+                <a
+                  href="#sa-fungerar-det"
+                  className="rounded-full px-4 py-2.5 text-sm font-medium text-[#cfcac1] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <category.icon
-                    aria-hidden
-                    className="h-5 w-5 text-fg-muted"
-                  />
-                  {category.name}
-                </h2>
-                <span className="text-sm text-fg-muted">
-                  {category.games.length} spel
-                </span>
+                  Så fungerar det
+                </a>
               </div>
+              <dl className="mt-10 flex gap-10 border-t border-white/10 pt-6">
+                <Stat value={tracks.length} label="ämnen" />
+                <Stat value={totalGames} label="spel" />
+              </dl>
+            </div>
+          </HeroPanel>
 
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {category.games.map((game) => (
-                  <li key={game.href}>
-                    <Link
-                      href={game.href}
-                      className="group flex h-full flex-col rounded-lg border border-line bg-surface p-4 transition-colors hover:border-accent/60 hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
-                    >
-                      <span className="flex items-center justify-between gap-3">
-                        <span className="font-medium text-fg">
-                          {game.title}
-                        </span>
-                        <FaArrowRight
-                          aria-hidden
-                          className="h-3 w-3 shrink-0 text-fg-muted transition-all group-hover:translate-x-0.5 group-hover:text-accent"
-                        />
-                      </span>
-                      <span className="mt-1 text-sm leading-relaxed text-fg-muted">
-                        {game.description}
-                      </span>
-                    </Link>
+          <section
+            id="amnen"
+            aria-labelledby="amnen-rubrik"
+            className="scroll-mt-8 pt-24"
+          >
+            <div className="grid gap-6 md:grid-cols-[1fr_minmax(0,22rem)] md:items-end">
+              <div>
+                <Eyebrow>Ämnen</Eyebrow>
+                <h2
+                  id="amnen-rubrik"
+                  className="mt-5 text-3xl font-medium tracking-tight sm:text-5xl"
+                >
+                  Vad vill du öva på?
+                </h2>
+              </div>
+              <p className="text-sm leading-relaxed text-muted">
+                Välj ett språk eller verktyg för att se dess inriktningar.
+                Börja uppifrån om ämnet är nytt, eller hoppa direkt till det du
+                behöver repetera.
+              </p>
+            </div>
+
+            <div className="mt-14 space-y-14">
+              {groups.map((group) => {
+                const items = tracks.filter((t) => t.group === group.id);
+                return (
+                  <div key={group.id}>
+                    <h3 className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate">
+                      {group.name}
+                      <span aria-hidden className="h-px flex-1 bg-line" />
+                    </h3>
+                    <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {items.map((track) => (
+                        <li key={track.id}>
+                          <Link
+                            href={trackHref(track)}
+                            className="group flex h-full flex-col rounded-card border border-line bg-surface p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            <span className="flex items-start justify-between gap-4">
+                              <span className="text-xl font-semibold tracking-tight text-ink">
+                                {track.name}
+                              </span>
+                              <span className="shrink-0 rounded-full bg-sunken px-2.5 py-1 font-mono text-[11px] text-muted">
+                                {track.games.length} spel
+                              </span>
+                            </span>
+                            <span className="mt-2 text-sm leading-relaxed text-muted">
+                              {track.summary}
+                            </span>
+                            <span className="mt-auto flex items-center gap-2 pt-8 text-sm font-medium text-ink">
+                              Se inriktningar
+                              <Arrow className="transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent" />
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <section
+            id="sa-fungerar-det"
+            aria-labelledby="sa-rubrik"
+            className="scroll-mt-8 pt-24"
+          >
+            <div className="rounded-panel border border-line bg-surface p-7 shadow-card sm:p-12">
+              <Eyebrow>Så fungerar det</Eyebrow>
+              <h2
+                id="sa-rubrik"
+                className="mt-5 max-w-lg text-3xl font-medium tracking-tight sm:text-4xl"
+              >
+                Kort tid, många repetitioner.
+              </h2>
+              <ol className="mt-10 grid gap-8 sm:grid-cols-3">
+                {steps.map((step, i) => (
+                  <li key={step.title} className="border-t border-line pt-5">
+                    <span className="font-mono text-sm text-accent">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <p className="mt-3 font-semibold text-ink">{step.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {step.text}
+                    </p>
                   </li>
                 ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-
-        <section
-          aria-labelledby="info-heading"
-          className="mt-16 rounded-xl border border-line bg-surface p-5 sm:p-6"
-        >
-          <h2 id="info-heading" className="font-semibold text-fg">
-            Hur fungerar spelen?
-          </h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-fg-muted marker:text-fg-muted/60">
-            <li>Klicka på två kort för att hitta matchande par.</li>
-            <li>Träna fakta samtidigt som du spelar.</li>
-            <li>Perfekt för repetition inför prov eller läxförhör.</li>
-          </ul>
-        </section>
-
-        <footer className="mt-10 border-t border-line pt-6 text-sm text-fg-muted">
-          Kod och design av{" "}
-          <a
-            href="https://kodochdesign.se"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
-          >
-            Joefine Eriksson
-          </a>
-        </footer>
-      </div>
-    </div>
+              </ol>
+            </div>
+          </section>
+        </Container>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

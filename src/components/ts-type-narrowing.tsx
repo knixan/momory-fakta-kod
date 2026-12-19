@@ -33,8 +33,7 @@ const pairs: MemoryPair[] = [
 export default function TsTypeNarrowingGame() {
   return (
     <GamePage
-      category="TypeScript"
-      title="Type Narrowing & Guards"
+      path="/ts/type-narrowing"
       subtitle="Matcha type guards med vad de kontrollerar."
     >
       <MemoryGame
