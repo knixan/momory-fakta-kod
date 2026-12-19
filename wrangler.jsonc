@@ -1,0 +1,9 @@
+{
+  // name ska vara samma som "Project name" i Cloudflare.
+  "name": "momory-fakta-kod",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

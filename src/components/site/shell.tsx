@@ -55,7 +55,7 @@ export function SiteFooter() {
             rel="noopener noreferrer"
             className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
           >
-            Josefine Eriksson
+            Josefine
           </a>
         </p>
       </Container>
