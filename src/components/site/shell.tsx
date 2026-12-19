@@ -97,6 +97,35 @@ export function Breadcrumbs({
   );
 }
 
+/** Tydlig tillbaka-knapp med pil, överst på språk- och spelsidor. */
+export function BackLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface py-2 pl-3 pr-4 text-sm font-medium text-ink shadow-card transition-all duration-200 hover:border-line-strong hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      <Arrow className="rotate-180 text-muted transition-all duration-200 group-hover:-translate-x-0.5 group-hover:text-accent" />
+      {label}
+    </Link>
+  );
+}
+
+/** Rad med tillbaka-knapp och brödsmulor. */
+export function PageNav({
+  back,
+  crumbs,
+}: {
+  back: { href: string; label: string };
+  crumbs: { label: string; href?: string }[];
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <BackLink href={back.href} label={back.label} />
+      <Breadcrumbs items={crumbs} />
+    </div>
+  );
+}
+
 /** Liten etikett ovanför rubriker, som "Accuracy"-chipet i inspirationen. */
 export function Eyebrow({
   children,

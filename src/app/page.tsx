@@ -66,6 +66,35 @@ export default function Home() {
           </HeroPanel>
 
           <section
+            id="sa-fungerar-det"
+            aria-labelledby="sa-rubrik"
+            className="scroll-mt-8 pt-24"
+          >
+            <div className="rounded-panel border border-line bg-surface p-7 shadow-card sm:p-12">
+              <Eyebrow>Så fungerar det</Eyebrow>
+              <h2
+                id="sa-rubrik"
+                className="mt-5 max-w-lg text-3xl font-medium tracking-tight sm:text-4xl"
+              >
+                Kort tid, många repetitioner.
+              </h2>
+              <ol className="mt-10 grid gap-8 sm:grid-cols-3">
+                {steps.map((step, i) => (
+                  <li key={step.title} className="border-t border-line pt-5">
+                    <span className="font-mono text-sm text-accent">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <p className="mt-3 font-semibold text-ink">{step.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                      {step.text}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          <section
             id="amnen"
             aria-labelledby="amnen-rubrik"
             className="scroll-mt-8 pt-24"
@@ -125,35 +154,6 @@ export default function Home() {
                   </div>
                 );
               })}
-            </div>
-          </section>
-
-          <section
-            id="sa-fungerar-det"
-            aria-labelledby="sa-rubrik"
-            className="scroll-mt-8 pt-24"
-          >
-            <div className="rounded-panel border border-line bg-surface p-7 shadow-card sm:p-12">
-              <Eyebrow>Så fungerar det</Eyebrow>
-              <h2
-                id="sa-rubrik"
-                className="mt-5 max-w-lg text-3xl font-medium tracking-tight sm:text-4xl"
-              >
-                Kort tid, många repetitioner.
-              </h2>
-              <ol className="mt-10 grid gap-8 sm:grid-cols-3">
-                {steps.map((step, i) => (
-                  <li key={step.title} className="border-t border-line pt-5">
-                    <span className="font-mono text-sm text-accent">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <p className="mt-3 font-semibold text-ink">{step.title}</p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                      {step.text}
-                    </p>
-                  </li>
-                ))}
-              </ol>
             </div>
           </section>
         </Container>

@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import { findGame, trackHref } from "@/lib/catalog";
 import {
   Arrow,
-  Breadcrumbs,
   Container,
   Eyebrow,
+  PageNav,
   SiteFooter,
   SiteHeader,
 } from "../site/shell";
@@ -48,8 +48,9 @@ export function GamePage({
       <SiteHeader />
       <main>
         <Container>
-          <Breadcrumbs
-            items={[
+          <PageNav
+            back={{ href: trackHref(track), label: track.name }}
+            crumbs={[
               { label: "Alla ämnen", href: "/" },
               { label: track.name, href: trackHref(track) },
               { label: game.title },

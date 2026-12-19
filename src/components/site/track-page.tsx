@@ -3,10 +3,10 @@ import Link from "next/link";
 import { getTrack, groups, trackHref, tracks } from "@/lib/catalog";
 import {
   Arrow,
-  Breadcrumbs,
   Container,
   Eyebrow,
   HeroPanel,
+  PageNav,
   SiteFooter,
   SiteHeader,
   Stat,
@@ -30,8 +30,9 @@ export function TrackPage({ id }: { id: string }) {
       <SiteHeader />
       <main>
         <Container>
-          <Breadcrumbs
-            items={[{ label: "Alla ämnen", href: "/" }, { label: track.name }]}
+          <PageNav
+            back={{ href: "/", label: "Alla ämnen" }}
+            crumbs={[{ label: "Alla ämnen", href: "/" }, { label: track.name }]}
           />
 
           <div className="mt-6">
